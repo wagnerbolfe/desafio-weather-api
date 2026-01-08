@@ -1,0 +1,7 @@
+GET http://localhost:8080/cep/95096390
+Content-Type: application/json
+
+###
+
+GET http://localhost:8080/status
+Content-Type: application/json
