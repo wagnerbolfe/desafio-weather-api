@@ -1,5 +1,3 @@
-version: "3"
-
 services:
   app:
     container_name: app
@@ -8,14 +6,13 @@ services:
       context: .
       dockerfile: Dockerfile
       tags:
-        - gcr.io/wagnerbolfe/desafio-weather-api:v1
+        - gcr.io/go-expert-483819/desafio-weather-api:v1
     env_file:
       - .env
     ports:
-      - 8080:8080
+      - "8080:8080"
     healthcheck:
-      test: "wget -q --spider http://localhost:8080/status || exit 1"
-      start_period: 5s
-      timeout: 5s
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:8080/status || exit 1"]
       interval: 10s
+      timeout: 5s
       retries: 3
